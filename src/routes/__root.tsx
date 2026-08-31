@@ -15,7 +15,6 @@ import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { MobileBottomNav } from "@/components/site/MobileBottomNav";
 import { themeInitScript } from "@/components/site/ThemeToggle";
 import { SoundEffects } from "@/components/site/SoundEffects";
-import { AIAssistant } from "@/components/site/AIAssistant";
 import { PageTransition } from "@/components/site/PageTransition";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { AuthProvider } from "@/hooks/use-auth";
@@ -190,7 +189,6 @@ function RootComponent() {
         </PageTransition>
         <MobileBottomNav />
         <SoundEffects />
-        <AIAssistant />
         <FloatingWhatsApp />
         <InstallPrompt />
         <Toaster position="top-center" />
