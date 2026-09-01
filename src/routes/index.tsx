@@ -3,7 +3,11 @@ import { motion } from "framer-motion";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { PropertyCard } from "@/components/site/PropertyCard";
-import { WHATSAPP, groupByType } from "@/lib/properties";
+import { WHATSAPP, groupByType, properties as staticProps, type Property } from "@/lib/properties";
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useRealtimeProperties } from "@/hooks/use-realtime-properties";
 import heroCairo from "@/assets/hero-cairo.jpg";
 import madniLogo from "@/assets/madni-logo.png";
 import { Dashboard3D } from "@/components/site/Dashboard3D";
@@ -242,7 +246,33 @@ function ServiceSplit() {
 }
 
 function FeaturedListings() {
-  const groups = groupByType();
+  useRealtimeProperties();
+  const { data: liveProps } = useQuery({
+    queryKey: ["properties", "public"],
+    queryFn: async (): Promise<Property[]> => {
+      const { data, error } = await supabase
+        .from("properties")
+        .select("id,code,title,type,status,badge,price,area,rooms,location,images,featured,published,sort_order,description")
+        .eq("review_status", "approved")
+        .eq("published", true)
+        .order("featured", { ascending: false })
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as Property[];
+    },
+    staleTime: 0,
+    refetchOnWindowFocus: true,
+  });
+
+  const merged = useMemo(() => {
+    const live = liveProps ?? [];
+    const liveIds = new Set(live.map((p) => p.id));
+    return [...live, ...staticProps.filter((p) => !liveIds.has(p.id))];
+  }, [liveProps]);
+
+  const groups = useMemo(() => groupByType(merged), [merged]);
+
   const order: Array<{ type: string; kicker: string; subtitle: string }> = [
     { type: "شقة", kicker: "السكن العائلي", subtitle: "أحدث الشقق السكنية في أرقى المواقع." },
     { type: "بيت", kicker: "البيوت والعمارات", subtitle: "بيوت متعددة الأدوار وفرص تطوير مميزة." },

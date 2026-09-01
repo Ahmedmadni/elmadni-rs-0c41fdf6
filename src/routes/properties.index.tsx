@@ -8,6 +8,7 @@ import { properties as staticProps, type Property } from "@/lib/properties";
 import { supabase } from "@/integrations/supabase/client";
 import { SectionHeading } from "./index";
 import { Search, Loader2 } from "lucide-react";
+import { useRealtimeProperties } from "@/hooks/use-realtime-properties";
 
 export const Route = createFileRoute("/properties/")({
   head: () => ({
@@ -34,6 +35,7 @@ function PropertiesPage() {
   const [type, setType] = useState("الكل");
   const [status, setStatus] = useState("الكل");
   const [q, setQ] = useState("");
+  useRealtimeProperties();
 
   const { data: liveProps, isLoading } = useQuery({
     queryKey: ["properties", "public"],
@@ -49,7 +51,8 @@ function PropertiesPage() {
       if (error) throw error;
       return (data ?? []) as Property[];
     },
-    staleTime: 30_000,
+    staleTime: 0,
+    refetchOnWindowFocus: true,
   });
 
   const all = useMemo(() => {
