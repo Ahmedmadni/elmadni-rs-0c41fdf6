@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useRealtimeProperties } from "@/hooks/use-realtime-properties";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { properties as staticProps, WHATSAPP, PHONE, getPropertyCode, getPropertyImage, type Property } from "@/lib/properties";
@@ -120,6 +121,7 @@ function PropertyDetailsPage() {
   const fav = useFavorites();
   const cmp = useCompare();
   const { user, isAdmin } = useAuth();
+  useRealtimeProperties();
 
   const { data: live, isLoading } = useQuery({
     queryKey: ["property", id, isAdmin ? "admin" : user?.id ?? "anon"],
@@ -142,7 +144,8 @@ function PropertyDetailsPage() {
       if (e2) return null;
       return (priv as Property | null) ?? null;
     },
-    staleTime: 30_000,
+    staleTime: 0,
+    refetchOnWindowFocus: true,
   });
 
   const p = live ?? staticProps.find((x) => x.id === id || x.code === id) ?? null;
