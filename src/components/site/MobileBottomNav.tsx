@@ -13,33 +13,47 @@ const items = [
 export function MobileBottomNav() {
   return (
     <nav
-      className="lg:hidden fixed bottom-0 inset-x-0 z-40 safe-pb rounded-t-3xl bg-card border-t-2 border-gold/30 luxe-shadow"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 safe-pb bg-card/95 backdrop-blur-xl border-t border-gold/25 shadow-[0_-12px_40px_-20px_rgba(0,0,0,0.9)]"
       aria-label="القائمة السفلية"
     >
-      <ul className="flex items-stretch h-16 px-1.5">
+      <div className="hairline-gold" />
+      <ul className="flex items-stretch h-[62px] px-1">
         {items.map((it) => (
-          <li key={it.to} className="flex-1 relative">
+          <li key={it.to} className="flex-1">
             <Link
               to={it.to}
-              className="group relative flex flex-col items-center justify-center gap-1 h-full w-full rounded-xl text-muted-foreground transition-all duration-300 ease-out hover:text-gold hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-inset"
-              activeProps={{ className: "text-primary-foreground bg-gradient-gold shadow-gold-glow" }}
+              className="group relative flex flex-col items-center justify-center gap-1 h-full w-full text-muted-foreground transition-colors duration-300 hover:text-gold focus-visible:outline-none"
+              activeProps={{ className: "text-gold" }}
               activeOptions={{ exact: it.to === "/" }}
             >
-              <motion.span
-                whileTap={{ scale: 0.88 }}
-                transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                className="relative grid place-content-center"
-              >
-                <it.icon
-                  size={22}
-                  strokeWidth={2.25}
-                  className="transition-transform duration-300 group-hover:scale-110 group-active:scale-95"
-                />
-              </motion.span>
-              <span className="text-[11px] font-bold tracking-wide transition-transform duration-300 group-hover:scale-105">
-                {it.label}
-              </span>
-              <span className="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-gradient-to-t from-gold/10 to-transparent" />
+              {({ isActive }: { isActive: boolean }) => (
+                <>
+                  {isActive && (
+                    <motion.span
+                      layoutId="bottom-nav-indicator"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className="pointer-events-none absolute inset-x-2 top-0 h-[2px] rounded-full bg-gradient-gold"
+                      style={{ background: "var(--gradient-gold)" }}
+                    />
+                  )}
+                  <motion.span
+                    whileTap={{ scale: 0.9 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 18 }}
+                    className={`relative grid place-content-center h-8 w-11 rounded-xl transition-colors duration-300 ${
+                      isActive ? "bg-gold/12" : "group-hover:bg-gold/8"
+                    }`}
+                  >
+                    <it.icon size={20} strokeWidth={isActive ? 2.4 : 1.9} />
+                  </motion.span>
+                  <span
+                    className={`text-[10px] tracking-wide transition-all duration-300 ${
+                      isActive ? "font-semibold opacity-100" : "font-medium opacity-70"
+                    }`}
+                  >
+                    {it.label}
+                  </span>
+                </>
+              )}
             </Link>
           </li>
         ))}
