@@ -45,44 +45,47 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled ? "py-2" : "py-4"
+        scrolled ? "py-2" : "py-3 sm:py-4"
       }`}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6">
         <nav
-          className={`flex items-center justify-between rounded-full px-4 sm:px-6 py-3 transition-all duration-500 ${
-            scrolled ? "bg-background border-2 border-gold/40 luxe-shadow" : "bg-background border border-gold/30 shadow-lg"
+          className={`flex items-center justify-between gap-3 rounded-2xl px-3 sm:px-5 transition-all duration-500 ${
+            scrolled
+              ? "py-2 bg-card/95 backdrop-blur-xl border border-gold/35 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.85)]"
+              : "py-2.5 bg-card/85 backdrop-blur-xl border border-gold/20 shadow-[0_10px_36px_-24px_rgba(0,0,0,0.7)]"
           }`}
         >
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-2.5 group shrink-0">
             <img
               src={logo}
               alt="مدني العقارية"
-              className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover ring-1 ring-gold/40 group-hover:ring-gold transition shadow-[0_0_20px_rgba(201,168,76,0.35)]"
+              className={`rounded-xl object-cover ring-1 ring-gold/35 group-hover:ring-gold/70 transition-all duration-500 ${
+                scrolled ? "h-10 w-10" : "h-11 w-11 sm:h-12 sm:w-12"
+              }`}
             />
             <div className="leading-tight hidden sm:block">
-              <div className="font-display text-gold-gradient font-bold tracking-tight font-sans text-xl">
-                مدني
-              </div>
-              <div className="text-[10px] tracking-[0.3em] text-muted-foreground mt-0.5">
+              <div className="text-gold-gradient font-semibold tracking-tight text-lg">مدني</div>
+              <div className="text-[9px] tracking-[0.32em] text-muted-foreground">
                 MADNI · MAGHAGHA
               </div>
             </div>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5">
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
-                className="relative px-4 py-2 text-sm font-bold text-foreground hover:text-gold transition-colors"
-                activeProps={{ className: "text-gold" }}
+                className="relative px-3.5 py-2 text-[13px] font-medium text-foreground/80 hover:text-gold transition-colors after:absolute after:inset-x-3.5 after:-bottom-0.5 after:h-[2px] after:rounded-full after:bg-gold after:scale-x-0 after:origin-center after:transition-transform after:duration-300 hover:after:scale-x-100"
+                activeProps={{ className: "text-gold after:scale-x-100" }}
                 activeOptions={{ exact: l.to === "/" }}
               >
                 {l.label}
               </Link>
             ))}
           </div>
+
 
           <div className="hidden lg:flex items-center gap-2">
             <ThemeToggle />
@@ -97,7 +100,7 @@ export function Navbar() {
                 <DropdownMenuTrigger asChild>
                   <button
                     aria-label="حسابي"
-                    className="grid place-content-center h-10 w-10 rounded-full glass text-foreground/85 hover:text-gold transition font-semibold"
+                    className="grid place-content-center h-10 w-10 rounded-xl border border-gold/20 bg-secondary/40 text-foreground/85 hover:text-gold hover:border-gold/45 transition font-semibold"
                   >
                     {initial}
                   </button>
@@ -132,15 +135,15 @@ export function Navbar() {
               <Link
                 to="/login"
                 aria-label="تسجيل الدخول"
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm glass text-foreground/85 hover:text-gold transition"
+                className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] border border-gold/20 bg-secondary/40 text-foreground/85 hover:text-gold hover:border-gold/45 transition"
               >
                 <User size={14} /> دخول
               </Link>
             )}
             <Link
               to="/request"
-              className="inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium text-accent-foreground transition-all hover:scale-[1.03]"
-              style={{ background: "var(--gradient-gold)", boxShadow: "var(--shadow-gold-glow)" }}
+              className="inline-flex items-center rounded-xl px-4 py-2 text-[13px] font-semibold text-accent-foreground transition-all hover:brightness-110"
+              style={{ background: "var(--gradient-gold)" }}
             >
               اطلب عقارك
             </Link>
@@ -155,17 +158,18 @@ export function Navbar() {
               <GitCompare size={16} />
             </IconLink>
             <button
-              className="p-2 text-foreground"
+              className="grid place-content-center h-9 w-9 rounded-xl border border-gold/25 text-foreground hover:text-gold hover:border-gold/50 transition"
               onClick={() => setOpen((v) => !v)}
               aria-label="القائمة"
             >
-              {open ? <X size={22} /> : <Menu size={22} />}
+              {open ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
+
         </nav>
 
         {open && (
-          <div className="lg:hidden mt-2 rounded-3xl bg-background border-2 border-gold/40 luxe-shadow p-4 reveal">
+          <div className="lg:hidden mt-2 rounded-2xl bg-card/95 backdrop-blur-xl border border-gold/30 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)] p-3 reveal">
             <div className="flex flex-col">
               {links.map((l) => (
                 <Link
@@ -242,7 +246,7 @@ export function Navbar() {
               <Link
                 to="/request"
                 onClick={() => setOpen(false)}
-                className="mt-3 text-center rounded-full px-5 py-3 text-sm font-medium text-accent-foreground"
+                className="mt-3 text-center rounded-xl px-5 py-3 text-sm font-medium text-accent-foreground"
                 style={{ background: "var(--gradient-gold)" }}
               >
                 اطلب عقارك
@@ -272,7 +276,7 @@ function IconLink({
     <Link
       to={to}
       aria-label={label}
-      className={`relative grid place-content-center ${compact ? "h-9 w-9" : "h-10 w-10"} rounded-full glass text-foreground/85 hover:text-gold transition`}
+      className={`relative grid place-content-center ${compact ? "h-9 w-9" : "h-10 w-10"} rounded-xl border border-gold/20 bg-secondary/40 text-foreground/85 hover:text-gold hover:border-gold/45 transition`}
       activeProps={{ className: "text-gold" }}
     >
       {children}
