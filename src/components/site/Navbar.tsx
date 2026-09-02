@@ -100,7 +100,7 @@ export function Navbar() {
                 <DropdownMenuTrigger asChild>
                   <button
                     aria-label="حسابي"
-                    className="grid place-content-center h-10 w-10 rounded-full glass text-foreground/85 hover:text-gold transition font-semibold"
+                    className="grid place-content-center h-10 w-10 rounded-xl border border-gold/20 bg-secondary/40 text-foreground/85 hover:text-gold hover:border-gold/45 transition font-semibold"
                   >
                     {initial}
                   </button>
@@ -135,7 +135,7 @@ export function Navbar() {
               <Link
                 to="/login"
                 aria-label="تسجيل الدخول"
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm glass text-foreground/85 hover:text-gold transition"
+                className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] border border-gold/20 bg-secondary/40 text-foreground/85 hover:text-gold hover:border-gold/45 transition"
               >
                 <User size={14} /> دخول
               </Link>
@@ -169,7 +169,7 @@ export function Navbar() {
         </nav>
 
         {open && (
-          <div className="lg:hidden mt-2 rounded-3xl bg-background border-2 border-gold/40 luxe-shadow p-4 reveal">
+          <div className="lg:hidden mt-2 rounded-2xl bg-card/95 backdrop-blur-xl border border-gold/30 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)] p-3 reveal">
             <div className="flex flex-col">
               {links.map((l) => (
                 <Link
@@ -246,7 +246,7 @@ export function Navbar() {
               <Link
                 to="/request"
                 onClick={() => setOpen(false)}
-                className="mt-3 text-center rounded-full px-5 py-3 text-sm font-medium text-accent-foreground"
+                className="mt-3 text-center rounded-xl px-5 py-3 text-sm font-medium text-accent-foreground"
                 style={{ background: "var(--gradient-gold)" }}
               >
                 اطلب عقارك
@@ -276,7 +276,7 @@ function IconLink({
     <Link
       to={to}
       aria-label={label}
-      className={`relative grid place-content-center ${compact ? "h-9 w-9" : "h-10 w-10"} rounded-full glass text-foreground/85 hover:text-gold transition`}
+      className={`relative grid place-content-center ${compact ? "h-9 w-9" : "h-10 w-10"} rounded-xl border border-gold/20 bg-secondary/40 text-foreground/85 hover:text-gold hover:border-gold/45 transition`}
       activeProps={{ className: "text-gold" }}
     >
       {children}
