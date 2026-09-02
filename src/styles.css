@@ -191,11 +191,11 @@
     font-weight: 400;
   }
 
-  /* Force the reference Arabic heading font on ALL headings across the site */
+  /* IBM Plex Sans Arabic across all headings */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-arabic-display) !important;
     font-feature-settings: "kern", "liga";
-    font-weight: 400;
+    font-weight: 600;
     letter-spacing: -0.01em;
   }
 
