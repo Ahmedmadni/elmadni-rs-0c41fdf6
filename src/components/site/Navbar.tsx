@@ -142,8 +142,8 @@ export function Navbar() {
             )}
             <Link
               to="/request"
-              className="inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium text-accent-foreground transition-all hover:scale-[1.03]"
-              style={{ background: "var(--gradient-gold)", boxShadow: "var(--shadow-gold-glow)" }}
+              className="inline-flex items-center rounded-xl px-4 py-2 text-[13px] font-semibold text-accent-foreground transition-all hover:brightness-110"
+              style={{ background: "var(--gradient-gold)" }}
             >
               اطلب عقارك
             </Link>
@@ -158,13 +158,14 @@ export function Navbar() {
               <GitCompare size={16} />
             </IconLink>
             <button
-              className="p-2 text-foreground"
+              className="grid place-content-center h-9 w-9 rounded-xl border border-gold/25 text-foreground hover:text-gold hover:border-gold/50 transition"
               onClick={() => setOpen((v) => !v)}
               aria-label="القائمة"
             >
-              {open ? <X size={22} /> : <Menu size={22} />}
+              {open ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
+
         </nav>
 
         {open && (
