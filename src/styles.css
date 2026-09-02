@@ -61,11 +61,11 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  /* Arabic stack — Kufam for headings, IBM Plex Sans Arabic for body & listings */
+  /* Unified Arabic stack — IBM Plex Sans Arabic everywhere */
   --font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
-  --font-display: 'Kufam', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --font-arabic-display: 'Kufam', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --font-hero: 'Kufam', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-display: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-arabic-display: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-hero: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-listing: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
