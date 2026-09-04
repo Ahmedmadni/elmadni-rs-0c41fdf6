@@ -18,7 +18,7 @@ export function Footer() {
           <div className="flex items-center gap-3">
             <img src={logo} alt="logo" className="h-12 w-12 rounded-full ring-1 ring-gold/40" />
             <div>
-              <div className="font-display text-2xl text-gold-gradient">مدني العقارية</div>
+              <div className="font-hero text-2xl text-gold-gradient">مدني العقارية</div>
               <div className="text-xs tracking-[0.3em] text-muted-foreground">MADNI · MAGHAGHA · MINYA</div>
             </div>
           </div>
