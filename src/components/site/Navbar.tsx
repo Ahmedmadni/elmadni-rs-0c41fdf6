@@ -65,7 +65,7 @@ export function Navbar() {
               }`}
             />
             <div className="leading-tight hidden sm:block">
-              <div className="text-gold-gradient font-semibold tracking-tight text-lg">مدني</div>
+              <div className="text-gold-gradient font-hero font-semibold tracking-tight text-lg">مدني</div>
               <div className="text-[9px] tracking-[0.32em] text-muted-foreground">
                 MADNI · MAGHAGHA
               </div>
