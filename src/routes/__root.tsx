@@ -101,6 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "format-detection", content: "telephone=no" },
+      { name: "google-site-verification", content: "HCUPo2GJ5rVEmLWmFyhG5YXj6qbLzmij_JRM1YQRL3M" },
     ],
     links: [
       {
