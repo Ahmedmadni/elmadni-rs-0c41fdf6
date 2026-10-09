@@ -80,7 +80,7 @@ function PropertiesPage() {
     <div className="relative min-h-screen">
       <Navbar />
       <div className="pt-36 pb-12 px-6">
-        <SectionHeading kicker="MARKETPLACE · عرض العقارات" title="استكشف أفخم العقارات" subtitle="فلترة ذكية للوصول السريع لما يناسبك." />
+        <SectionHeading level="h1" kicker="MARKETPLACE · عرض العقارات" title="استكشف أفخم العقارات" subtitle="فلترة ذكية للوصول السريع لما يناسبك." />
 
         <div className="mt-10 mx-auto max-w-5xl rounded-3xl glass-strong p-5 luxe-shadow">
           <div className="flex items-center gap-3 rounded-2xl glass px-4 py-3">
@@ -88,6 +88,7 @@ function PropertiesPage() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
+              aria-label="البحث في العقارات بالمنطقة أو النوع"
               placeholder="ابحث بالمنطقة أو نوع العقار..."
               className="w-full bg-transparent outline-none text-foreground placeholder:text-muted-foreground"
             />

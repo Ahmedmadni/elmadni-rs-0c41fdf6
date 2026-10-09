@@ -449,16 +449,19 @@ export function SectionHeading({
   title,
   subtitle,
   align = "center",
+  level = "h2",
 }: {
   kicker: string;
   title: string;
   subtitle?: string;
   align?: "center" | "start";
+  level?: "h1" | "h2";
 }) {
+  const Heading = level;
   return (
     <div className={align === "center" ? "text-center max-w-2xl mx-auto" : "max-w-2xl"}>
       <div className="text-xs tracking-[0.4em] text-gold">{kicker}</div>
-      <h2 className="font-display text-4xl md:text-5xl mt-3 leading-tight">{title}</h2>
+      <Heading className="font-display text-4xl md:text-5xl mt-3 leading-tight">{title}</Heading>
       {subtitle && <p className="mt-4 text-muted-foreground leading-loose">{subtitle}</p>}
     </div>
   );

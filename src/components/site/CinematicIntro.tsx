@@ -58,14 +58,14 @@ export function CinematicIntro() {
             >
               MADNI · MAGHAGHA · MINYA
             </motion.div>
-            <motion.h1
+            <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.9, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="font-display mt-3 text-4xl sm:text-6xl font-semibold text-gold-gradient"
             >
               مدني
-            </motion.h1>
+            </motion.div>
 
             <motion.div
               initial={{ scaleX: 0, opacity: 0 }}

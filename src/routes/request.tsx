@@ -14,6 +14,8 @@ export const Route = createFileRoute("/request")({
       { name: "description", content: "اطلب عقارك المثالي بمواصفات محددة وسنبحث لك عن أفضل الفرص." },
       { property: "og:title", content: "طلب عقار | مدني العقارية" },
       { property: "og:description", content: "منظومة ذكية لطلب العقارات في مصر." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: RequestPage,
@@ -52,7 +54,7 @@ function RequestPage() {
     <div className="min-h-screen">
       <Navbar />
       <div className="pt-36 pb-12 px-6">
-        <SectionHeading kicker="REQUEST · طلب عقار" title="أخبرنا بعقارك المثالي" subtitle="املأ النموذج وسنتواصل معك بأفضل الفرص خلال 24 ساعة." />
+        <SectionHeading level="h1" kicker="REQUEST · طلب عقار" title="أخبرنا بعقارك المثالي" subtitle="املأ النموذج وسنتواصل معك بأفضل الفرص خلال 24 ساعة." />
 
         <div className="mt-12 mx-auto max-w-3xl rounded-[2rem] glass-strong luxe-shadow p-6 sm:p-10">
           {!done ? (

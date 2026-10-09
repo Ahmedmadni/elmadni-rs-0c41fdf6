@@ -12,6 +12,8 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "تواصل مع مدني العقارية للاستفسار عن العقارات أو الخدمات." },
       { property: "og:title", content: "تواصل معنا | مدني العقارية" },
       { property: "og:description", content: "نحن في خدمتك." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ContactPage,
@@ -28,7 +30,7 @@ function ContactPage() {
     <div className="min-h-screen">
       <Navbar />
       <div className="pt-36 pb-12 px-6">
-        <SectionHeading kicker="CONTACT · تواصل" title="نحن في خدمتك دائماً" subtitle="اختر القناة الأنسب لك وسيرد عليك أحد خبرائنا فوراً." />
+        <SectionHeading level="h1" kicker="CONTACT · تواصل" title="نحن في خدمتك دائماً" subtitle="اختر القناة الأنسب لك وسيرد عليك أحد خبرائنا فوراً." />
 
         <div className="mt-12 mx-auto max-w-5xl grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((it) => {
