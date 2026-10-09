@@ -113,12 +113,14 @@ export function AIAssistant() {
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
+                aria-label="اكتب سؤالك للمساعد العقاري"
                 placeholder="اسأل عن أي عقار..."
                 className="flex-1 rounded-full bg-background/60 border border-gold/20 px-4 py-2.5 text-sm focus:outline-none focus:border-gold/60"
               />
               <button
                 type="submit"
                 disabled={busy || !input.trim()}
+                aria-label="إرسال السؤال"
                 className="h-10 w-10 grid place-content-center rounded-full text-accent-foreground disabled:opacity-50"
                 style={{ background: "var(--gradient-gold)" }}
               >

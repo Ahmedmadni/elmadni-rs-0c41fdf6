@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Calculator } from "lucide-react";
 
 function parsePrice(input: string): number {
@@ -89,10 +89,12 @@ export function MortgageCalculator({ defaultPrice }: { defaultPrice: string }) {
 }
 
 function Field({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  const id = useId();
   return (
     <div>
-      <div className="text-xs text-muted-foreground mb-1.5">{label}</div>
+      <label htmlFor={id} className="block text-xs text-muted-foreground mb-1.5">{label}</label>
       <input
+        id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         inputMode="numeric"
@@ -119,13 +121,15 @@ function Slider({
   suffix: string;
   onChange: (n: number) => void;
 }) {
+  const id = useId();
   return (
     <div>
       <div className="flex items-center justify-between text-xs mb-1.5">
-        <span className="text-muted-foreground">{label}</span>
+        <label htmlFor={id} className="text-muted-foreground">{label}</label>
         <span className="text-gold font-medium">{value}{suffix}</span>
       </div>
       <input
+        id={id}
         type="range"
         min={min}
         max={max}

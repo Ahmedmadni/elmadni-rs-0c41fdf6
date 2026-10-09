@@ -11,6 +11,8 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "تعرف على مدني العقارية — خبرة سنوات في السوق العقاري المصري." },
       { property: "og:title", content: "من نحن | مدني العقارية" },
       { property: "og:description", content: "خبرة عقارية تثق بها." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AboutPage,
@@ -27,7 +29,7 @@ function AboutPage() {
     <div className="min-h-screen">
       <Navbar />
       <div className="pt-36 pb-12 px-6">
-        <SectionHeading kicker="ABOUT · من نحن" title="خبرة عقارية تثق بها" subtitle="مدني العقارية شريكك الموثوق في رحلتك العقارية في مصر." />
+        <SectionHeading level="h1" kicker="ABOUT · من نحن" title="خبرة عقارية تثق بها" subtitle="مدني العقارية شريكك الموثوق في رحلتك العقارية في مصر." />
 
         <div className="mt-12 mx-auto max-w-4xl rounded-3xl glass-strong p-10 leading-loose text-foreground/85">
           نؤمن بأن العقار ليس مجرد مكان، بل استثمار في حياتك ومستقبل عائلتك.

@@ -16,6 +16,8 @@ export const Route = createFileRoute("/sell")({
       { name: "description", content: "اعرض عقارك على أرقى منصة عقارية في مصر بصور وفيديوهات احترافية." },
       { property: "og:title", content: "اعرض عقارك | مدني العقارية" },
       { property: "og:description", content: "بوابة البائع — تسويق احترافي وإدارة كاملة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SellPage,
@@ -166,7 +168,7 @@ function SellPage() {
     <div className="min-h-screen">
       <Navbar />
       <div className="pt-36 pb-12 px-6">
-        <SectionHeading kicker="SELL · اعرض عقارك" title="بوابة عرض العقارات" subtitle="املأ بيانات عقارك ليتم مراجعته ونشره ضمن مختاراتنا الفاخرة." />
+        <SectionHeading level="h1" kicker="SELL · اعرض عقارك" title="بوابة عرض العقارات" subtitle="املأ بيانات عقارك ليتم مراجعته ونشره ضمن مختاراتنا الفاخرة." />
 
         <form onSubmit={onSubmit} className="mt-12 mx-auto max-w-4xl rounded-[2rem] glass-strong luxe-shadow p-6 sm:p-10">
           {!done ? (
