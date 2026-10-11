@@ -5,3 +5,4 @@
 - [x] Complete missing per-route social metadata on the five affected pages.
 - [x] Verify the preview build and targeted accessibility behavior.
 - [x] Mark the SEO finding fixed after all issues are addressed.
+- [x] Verify `/sitemap.xml`, repair sitemap metadata and pagination, and confirm its robots.txt reference.
