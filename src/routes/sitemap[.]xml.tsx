@@ -11,58 +11,83 @@ interface SitemapEntry {
   priority?: string;
 }
 
+const XML_ENTITIES: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&apos;",
+};
+
+function escapeXml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => XML_ENTITIES[character] ?? character);
+}
+
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const today = new Date().toISOString().slice(0, 10);
         const staticEntries: SitemapEntry[] = [
-          { path: "/", lastmod: today, changefreq: "daily", priority: "1.0" },
-          { path: "/properties", lastmod: today, changefreq: "daily", priority: "0.9" },
-          { path: "/projects", lastmod: today, changefreq: "weekly", priority: "0.7" },
-          { path: "/request", lastmod: today, changefreq: "weekly", priority: "0.8" },
-          { path: "/sell", lastmod: today, changefreq: "weekly", priority: "0.8" },
-          { path: "/about", lastmod: today, changefreq: "monthly", priority: "0.6" },
-          { path: "/contact", lastmod: today, changefreq: "monthly", priority: "0.6" },
-          { path: "/compare", lastmod: today, changefreq: "monthly", priority: "0.4" },
-          { path: "/locations/maghagha", lastmod: today, changefreq: "weekly", priority: "0.9" },
-          { path: "/locations/minya", lastmod: today, changefreq: "weekly", priority: "0.9" },
+          { path: "/", changefreq: "daily", priority: "1.0" },
+          { path: "/properties", changefreq: "daily", priority: "0.9" },
+          { path: "/projects", changefreq: "weekly", priority: "0.7" },
+          { path: "/request", changefreq: "weekly", priority: "0.8" },
+          { path: "/sell", changefreq: "weekly", priority: "0.8" },
+          { path: "/about", changefreq: "monthly", priority: "0.6" },
+          { path: "/contact", changefreq: "monthly", priority: "0.6" },
+          { path: "/compare", changefreq: "monthly", priority: "0.4" },
+          { path: "/locations/maghagha", changefreq: "weekly", priority: "0.9" },
+          { path: "/locations/minya", changefreq: "weekly", priority: "0.9" },
         ];
 
         const propertyEntries: SitemapEntry[] = [];
-        try {
-          const url = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
-          const key = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-          if (url && key) {
-            const sb = createClient(url, key);
-            const { data } = await sb
+        const url = process.env["SUPABASE_URL"] ?? process.env["VITE_SUPABASE_URL"];
+        const key = process.env["SUPABASE_PUBLISHABLE_KEY"] ?? process.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+
+        if (!url || !key) {
+          throw new Error("Sitemap data source is unavailable");
+        }
+
+        const sb = createClient(url, key, {
+          auth: { persistSession: false, autoRefreshToken: false },
+        });
+        const pageSize = 1000;
+        let from = 0;
+        let hasMore = true;
+
+        while (hasMore) {
+          const { data, error } = await sb
               .from("properties")
               .select("id,code,updated_at")
               .eq("review_status", "approved")
               .eq("published", true)
               .order("updated_at", { ascending: false })
-              .limit(2000);
-            for (const row of data ?? []) {
-              const slug = (row as { code?: string | null; id: string }).code ?? row.id;
-              const upd = (row as { updated_at?: string | null }).updated_at;
-              propertyEntries.push({
-                path: `/properties/${slug}`,
-                lastmod: upd ? new Date(upd).toISOString() : undefined,
-                changefreq: "weekly",
-                priority: "0.8",
-              });
-            }
+              .range(from, from + pageSize - 1);
+
+          if (error) {
+            throw new Error(`Could not build property sitemap: ${error.message}`);
           }
-        } catch {
-          // best-effort; static entries still ship
+
+          for (const row of data ?? []) {
+            const slug = row.code ?? row.id;
+            propertyEntries.push({
+              path: `/properties/${encodeURIComponent(slug)}`,
+              lastmod: row.updated_at ? new Date(row.updated_at).toISOString() : undefined,
+              changefreq: "weekly",
+              priority: "0.8",
+            });
+          }
+
+          hasMore = (data?.length ?? 0) === pageSize;
+          from += pageSize;
         }
 
         const entries = [...staticEntries, ...propertyEntries];
         const urls = entries.map((e) =>
           [
             `  <url>`,
-            `    <loc>${BASE_URL}${e.path}</loc>`,
-            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
+            `    <loc>${escapeXml(`${BASE_URL}${e.path}`)}</loc>`,
+            e.lastmod ? `    <lastmod>${escapeXml(e.lastmod)}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,
