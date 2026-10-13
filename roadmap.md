@@ -6,3 +6,6 @@
 - [x] Verify the preview build and targeted accessibility behavior.
 - [x] Mark the SEO finding fixed after all issues are addressed.
 - [x] Verify `/sitemap.xml`, repair sitemap metadata and pagination, and confirm its robots.txt reference.
+- [ ] Remove static listing fallbacks from home, marketplace, details, favorites, and comparison.
+- [ ] Confirm successful dashboard deletion and refresh public caches.
+- [ ] Verify deleted listings do not return in public views.
