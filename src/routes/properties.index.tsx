@@ -1,14 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { PropertyCard } from "@/components/site/PropertyCard";
-import { properties as staticProps, type Property } from "@/lib/properties";
-import { supabase } from "@/integrations/supabase/client";
 import { SectionHeading } from "./index";
 import { Search, Loader2 } from "lucide-react";
-import { useRealtimeProperties } from "@/hooks/use-realtime-properties";
+import { usePublicProperties } from "@/hooks/use-public-properties";
 
 export const Route = createFileRoute("/properties/")({
   head: () => ({
@@ -35,32 +32,7 @@ function PropertiesPage() {
   const [type, setType] = useState("الكل");
   const [status, setStatus] = useState("الكل");
   const [q, setQ] = useState("");
-  useRealtimeProperties();
-
-  const { data: liveProps, isLoading } = useQuery({
-    queryKey: ["properties", "public"],
-    queryFn: async (): Promise<Property[]> => {
-      const { data, error } = await supabase
-        .from("properties")
-        .select("id,code,title,type,status,badge,price,area,rooms,location,images,featured,published,sort_order,description")
-        .eq("review_status", "approved")
-        .eq("published", true)
-        .order("featured", { ascending: false })
-        .order("sort_order", { ascending: true })
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return (data ?? []) as Property[];
-    },
-    staleTime: 0,
-    refetchOnWindowFocus: true,
-  });
-
-  const all = useMemo(() => {
-    const live = liveProps ?? [];
-    const liveIds = new Set(live.map((p) => p.id));
-    // Merge: live first, then static fallbacks not duplicated
-    return [...live, ...staticProps.filter((p) => !liveIds.has(p.id))];
-  }, [liveProps]);
+  const { data: all = [], isLoading } = usePublicProperties();
 
   const filtered = useMemo(
     () =>

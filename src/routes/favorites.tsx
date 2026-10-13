@@ -2,13 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { PropertyCard } from "@/components/site/PropertyCard";
-import { properties } from "@/lib/properties";
+import { usePublicProperties } from "@/hooks/use-public-properties";
 import { useFavorites } from "@/lib/property-store";
 import { Heart } from "lucide-react";
 
 export const Route = createFileRoute("/favorites")({
   head: () => ({
     meta: [
+      { property: "og:title", content: "المفضلة | مدني العقارية" },
+      { property: "og:description", content: "تصفح العقارات المحفوظة والمتاحة حاليًا لدى مدني للعقارات." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "المفضلة | مدني العقارية" },
       { name: "description", content: "العقارات التي أضفتها إلى مفضلتك." },
     ],
@@ -18,6 +22,7 @@ export const Route = createFileRoute("/favorites")({
 
 function FavoritesPage() {
   const fav = useFavorites();
+  const { data: properties = [], isLoading } = usePublicProperties();
   const items = properties.filter((p) => fav.has(p.id));
 
   return (
@@ -34,7 +39,9 @@ function FavoritesPage() {
           </p>
         </div>
 
-        {items.length === 0 ? (
+        {isLoading ? (
+          <div className="py-16 text-center text-muted-foreground">جارٍ تحميل العقارات...</div>
+        ) : items.length === 0 ? (
           <div className="mt-16 rounded-3xl glass p-12 text-center max-w-xl mx-auto">
             <Heart size={40} className="mx-auto text-gold mb-4" />
             <p className="text-foreground/85">لم تقم بإضافة أي عقار للمفضلة بعد.</p>
