@@ -1,13 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { properties, WHATSAPP, getPropertyImage } from "@/lib/properties";
+import { WHATSAPP, getPropertyImage, type Property } from "@/lib/properties";
+import { usePublicProperties } from "@/hooks/use-public-properties";
 import { useCompare } from "@/lib/property-store";
 import { GitCompare, X, MapPin, MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/compare")({
   head: () => ({
     meta: [
+      { property: "og:title", content: "مقارنة العقارات | مدني العقارية" },
+      { property: "og:description", content: "تصفح العقارات المحفوظة والمتاحة حاليًا لدى مدني للعقارات." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "مقارنة العقارات | مدني العقارية" },
       { name: "description", content: "قارن بين العقارات لاتخاذ القرار الأنسب." },
     ],
@@ -17,9 +22,10 @@ export const Route = createFileRoute("/compare")({
 
 function ComparePage() {
   const cmp = useCompare();
+  const { data: properties = [], isLoading } = usePublicProperties();
   const items = properties.filter((p) => cmp.has(p.id));
 
-  const rows: { label: string; key: (p: (typeof properties)[number]) => string }[] = [
+  const rows: { label: string; key: (p: Property) => string }[] = [
     { label: "السعر", key: (p) => p.price },
     { label: "النوع", key: (p) => p.type },
     { label: "الحالة", key: (p) => p.status },
@@ -50,7 +56,9 @@ function ComparePage() {
           )}
         </div>
 
-        {items.length === 0 ? (
+        {isLoading ? (
+          <div className="py-16 text-center text-muted-foreground">جارٍ تحميل العقارات...</div>
+        ) : items.length === 0 ? (
           <div className="mt-16 rounded-3xl glass p-12 text-center max-w-xl mx-auto">
             <GitCompare size={40} className="mx-auto text-gold mb-4" />
             <p className="text-foreground/85">أضف عقارات إلى المقارنة من صفحة العقارات.</p>

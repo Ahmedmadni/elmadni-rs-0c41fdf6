@@ -6,6 +6,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { toast } from "sonner";
 import { LogOut, Plus, Home, ShieldCheck, Users, Inbox, Pencil, Bell, Search, FileText, Eye } from "lucide-react";
 import { logAudit } from "@/lib/audit";
+import { useQueryClient } from "@tanstack/react-query";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: "لوحة التحكم | مدني العقارية" }] }),
@@ -17,6 +18,7 @@ type Notif = { id: string; title: string; body: string | null; read: boolean; li
 
 function DashboardPage() {
   const { user, isAdmin, role, signOut } = useAuth();
+  const queryClient = useQueryClient();
   const [mine, setMine] = useState<Prop[]>([]);
   const [pending, setPending] = useState<Prop[]>([]);
   const [all, setAll] = useState<Prop[]>([]);
@@ -92,10 +94,19 @@ function DashboardPage() {
   };
   const remove = async (id: string) => {
     if (!confirm("حذف العقار؟")) return;
-    const { error } = await supabase.from("properties").delete().eq("id", id);
+    const { data, error } = await supabase.from("properties").delete().eq("id", id).select("id");
     if (error) return toast.error(error.message);
+    if (!data?.some((row) => row.id === id)) return toast.error("لم يتم حذف العقار. حدّث الصفحة وتحقق من صلاحياتك.");
+    setMine((items) => items.filter((item) => item.id !== id));
+    setPending((items) => items.filter((item) => item.id !== id));
+    setAll((items) => items.filter((item) => item.id !== id));
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["properties"] }),
+      queryClient.invalidateQueries({ queryKey: ["property"] }),
+    ]);
+    toast.success("تم حذف العقار من الموقع");
+    void load();
     await logAudit("delete", "property", id);
-    toast.success("تم الحذف"); load();
   };
 
   const markAllRead = async () => {

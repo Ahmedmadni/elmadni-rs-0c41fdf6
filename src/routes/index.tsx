@@ -3,11 +3,9 @@ import { motion } from "framer-motion";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { PropertyCard } from "@/components/site/PropertyCard";
-import { WHATSAPP, groupByType, properties as staticProps, type Property } from "@/lib/properties";
+import { WHATSAPP, groupByType } from "@/lib/properties";
 import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
-import { useRealtimeProperties } from "@/hooks/use-realtime-properties";
+import { usePublicProperties } from "@/hooks/use-public-properties";
 import heroCairo from "@/assets/hero-cairo.jpg";
 import madniLogo from "@/assets/madni-logo.png";
 import { Dashboard3D } from "@/components/site/Dashboard3D";
@@ -16,6 +14,12 @@ import { ArrowLeft, Building2, Search, KeyRound, ShieldCheck, Sparkles, MessageC
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { title: "مدني للعقارات | عقارات مغاغة والمنيا" },
+      { name: "description", content: "تصفح عروض العقارات المعتمدة في مغاغة والمنيا وتواصل مع مدني للعقارات للبيع والشراء." },
+      { property: "og:title", content: "مدني للعقارات | عقارات مغاغة والمنيا" },
+      { property: "og:description", content: "عروض العقارات المعتمدة في مغاغة والمنيا من مدني للعقارات." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://madni-realstate.online/" },
     ],
     links: [{ rel: "canonical", href: "https://madni-realstate.online/" }],
@@ -246,32 +250,8 @@ function ServiceSplit() {
 }
 
 function FeaturedListings() {
-  useRealtimeProperties();
-  const { data: liveProps } = useQuery({
-    queryKey: ["properties", "public"],
-    queryFn: async (): Promise<Property[]> => {
-      const { data, error } = await supabase
-        .from("properties")
-        .select("id,code,title,type,status,badge,price,area,rooms,location,images,featured,published,sort_order,description")
-        .eq("review_status", "approved")
-        .eq("published", true)
-        .order("featured", { ascending: false })
-        .order("sort_order", { ascending: true })
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return (data ?? []) as Property[];
-    },
-    staleTime: 0,
-    refetchOnWindowFocus: true,
-  });
-
-  const merged = useMemo(() => {
-    const live = liveProps ?? [];
-    const liveIds = new Set(live.map((p) => p.id));
-    return [...live, ...staticProps.filter((p) => !liveIds.has(p.id))];
-  }, [liveProps]);
-
-  const groups = useMemo(() => groupByType(merged), [merged]);
+  const { data: liveProps = [] } = usePublicProperties();
+  const groups = useMemo(() => groupByType(liveProps), [liveProps]);
 
   const order: Array<{ type: string; kicker: string; subtitle: string }> = [
     { type: "شقة", kicker: "السكن العائلي", subtitle: "أحدث الشقق السكنية في أرقى المواقع." },
@@ -287,7 +267,7 @@ function FeaturedListings() {
           <SectionHeading
             kicker="عقارات مختارة"
             title="استعرض العقارات حسب القسم"
-            subtitle={`60+ عقار متاح للبيع — شقق، بيوت، أراضٍ وأدوار إدارية بمواقع مميزة.`}
+            subtitle={`${liveProps.length} عقار متاح — شقق، بيوت، أراضٍ وأدوار إدارية بمواقع مميزة.`}
             align="start"
           />
           <Link

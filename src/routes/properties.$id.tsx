@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useRealtimeProperties } from "@/hooks/use-realtime-properties";
+import { usePublicProperties } from "@/hooks/use-public-properties";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { properties as staticProps, WHATSAPP, PHONE, getPropertyCode, getPropertyImage, type Property } from "@/lib/properties";
+import { WHATSAPP, PHONE, getPropertyCode, getPropertyImage, type Property } from "@/lib/properties";
 import { supabase } from "@/integrations/supabase/client";
 import { useFavorites, useCompare, COMPARE_LIMIT } from "@/lib/property-store";
 import { useAuth } from "@/hooks/use-auth";
@@ -121,7 +121,7 @@ function PropertyDetailsPage() {
   const fav = useFavorites();
   const cmp = useCompare();
   const { user, isAdmin } = useAuth();
-  useRealtimeProperties();
+  const { data: publicProperties = [] } = usePublicProperties();
 
   const { data: live, isLoading } = useQuery({
     queryKey: ["property", id, isAdmin ? "admin" : user?.id ?? "anon"],
@@ -146,9 +146,10 @@ function PropertyDetailsPage() {
     },
     staleTime: 0,
     refetchOnWindowFocus: true,
+    refetchInterval: 15000,
   });
 
-  const p = live ?? staticProps.find((x) => x.id === id || x.code === id) ?? null;
+  const p = live ?? null;
 
   if (!p) {
     return (
@@ -173,7 +174,7 @@ function PropertyDetailsPage() {
   const isCmp = cmp.has(p.id);
   const code = getPropertyCode(p);
 
-  const related = staticProps.filter((x) => x.id !== p.id && x.type === p.type).slice(0, 3);
+  const related = publicProperties.filter((x) => x.id !== p.id && x.type === p.type).slice(0, 3);
 
   return (
     <div className="relative min-h-screen">
