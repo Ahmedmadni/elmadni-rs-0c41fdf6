@@ -17,6 +17,7 @@ export function PropertyCard({ p }: { p: Property }) {
   const isFav = fav.has(p.id);
   const isCmp = cmp.has(p.id);
   const code = getPropertyCode(p);
+  const publishedOn = formatPublishDate(p);
 
   const onFav = (e: React.MouseEvent) => {
     e.preventDefault();
