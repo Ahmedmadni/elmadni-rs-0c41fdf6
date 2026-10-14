@@ -54,7 +54,7 @@ export function PropertyCard({ p }: { p: Property }) {
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
         />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 via-black/20 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/35 to-transparent pointer-events-none" />
         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5">
           <button
             onClick={onFav}
@@ -95,12 +95,12 @@ export function PropertyCard({ p }: { p: Property }) {
         </div>
         <div className="absolute bottom-2.5 right-3 left-3">
           <div className="flex items-center justify-between gap-2">
-            <div className="text-[11px] text-gold/90 font-medium tracking-wider">{p.type}</div>
+            <div className="text-[11px] text-on-image-gold font-medium tracking-wider">{p.type}</div>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wider glass-strong text-gold">
               {code}
             </span>
           </div>
-          <h3 className="mt-0.5 font-listing text-base sm:text-lg text-foreground leading-snug line-clamp-1">
+          <h3 className="mt-0.5 font-listing text-base sm:text-lg text-on-image leading-snug line-clamp-1">
             {p.title}
           </h3>
         </div>

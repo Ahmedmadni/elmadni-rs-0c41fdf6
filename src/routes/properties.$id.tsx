@@ -199,19 +199,19 @@ function PropertyDetailsPage() {
           <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
             <div className="relative overflow-hidden rounded-3xl glass luxe-shadow">
               <img src={getPropertyImage(p)} alt={p.title} className="w-full h-[60vh] object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute bottom-6 right-6 left-6">
                 <div className="flex items-center justify-between gap-3">
-                  <div className="text-xs text-gold tracking-[0.25em] font-medium">{p.type} · {p.status}</div>
+                  <div className="text-xs text-on-image-gold tracking-[0.25em] font-medium">{p.type} · {p.status}</div>
                   <span className="px-2.5 py-1 rounded-md text-xs font-bold tracking-wider glass-strong text-gold">
                     كود: {code}
                   </span>
                 </div>
-                <h1 className="mt-2 font-listing text-3xl sm:text-5xl text-foreground leading-tight">
+                <h1 className="mt-2 font-listing text-3xl sm:text-5xl text-on-image leading-tight">
                   {p.title}
                 </h1>
-                <div className="mt-3 flex items-center gap-1.5 text-sm text-foreground/85">
-                  <MapPin size={16} className="text-gold" /> {p.location}
+                <div className="mt-3 flex items-center gap-1.5 text-sm text-on-image/85">
+                  <MapPin size={16} className="text-on-image-gold" /> {p.location}
                 </div>
               </div>
             </div>
