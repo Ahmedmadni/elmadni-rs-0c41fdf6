@@ -218,6 +218,7 @@ export type Database = {
           owner_id: string | null
           price: string
           published: boolean
+          published_at: string | null
           purpose: string | null
           rejection_reason: string | null
           review_status: Database["public"]["Enums"]["property_status"]
@@ -251,6 +252,7 @@ export type Database = {
           owner_id?: string | null
           price: string
           published?: boolean
+          published_at?: string | null
           purpose?: string | null
           rejection_reason?: string | null
           review_status?: Database["public"]["Enums"]["property_status"]
@@ -284,6 +286,7 @@ export type Database = {
           owner_id?: string | null
           price?: string
           published?: boolean
+          published_at?: string | null
           purpose?: string | null
           rejection_reason?: string | null
           review_status?: Database["public"]["Enums"]["property_status"]
