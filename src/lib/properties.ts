@@ -49,6 +49,8 @@ export type Property = {
   featured?: boolean;
   published?: boolean;
   sort_order?: number;
+  published_at?: string | null;
+  created_at?: string | null;
 };
 
 const APT = "شقة" as const;
@@ -145,4 +147,19 @@ export const WHATSAPP = `https://wa.me/2${PHONE}`;
 export function getPropertyCode(p: Property | { code?: string; id: string } | string): string {
   if (typeof p === "string") return p;
   return p.code ?? p.id;
+}
+
+const publishDateFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+/** Returns the actual publish date formatted in Arabic (e.g. "14 أكتوبر 2026"), or null when unknown. */
+export function formatPublishDate(p: Property): string | null {
+  const raw = p.published_at ?? p.created_at;
+  if (!raw) return null;
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) return null;
+  return publishDateFmt.format(d);
 }

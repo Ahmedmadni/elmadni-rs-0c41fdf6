@@ -10,7 +10,7 @@ export function usePublicProperties() {
     queryKey: ["properties", "public"],
     queryFn: async (): Promise<Property[]> => {
       const { data, error } = await supabase.from("properties")
-        .select("id,code,title,type,status,badge,price,area,rooms,location,images,featured,published,sort_order,description")
+        .select("id,code,title,type,status,badge,price,area,rooms,location,images,featured,published,sort_order,description,published_at")
         .eq("review_status", "approved").eq("published", true)
         .order("featured", { ascending: false })
         .order("sort_order", { ascending: true })
