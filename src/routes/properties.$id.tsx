@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { usePublicProperties } from "@/hooks/use-public-properties";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { WHATSAPP, PHONE, getPropertyCode, getPropertyImage, type Property } from "@/lib/properties";
+import { WHATSAPP, PHONE, getPropertyCode, getPropertyImage, formatPublishDate, type Property } from "@/lib/properties";
 import { supabase } from "@/integrations/supabase/client";
 import { useFavorites, useCompare, COMPARE_LIMIT } from "@/lib/property-store";
 import { useAuth } from "@/hooks/use-auth";
@@ -18,6 +18,7 @@ import {
   ArrowRight,
   ShieldCheck,
   Sparkles,
+  CalendarDays,
 } from "lucide-react";
 import { toast } from "sonner";
 import { PropertyCard } from "@/components/site/PropertyCard";
@@ -127,7 +128,7 @@ function PropertyDetailsPage() {
     queryKey: ["property", id, isAdmin ? "admin" : user?.id ?? "anon"],
     queryFn: async (): Promise<Property | null> => {
       const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
-      const cols = "id,code,title,type,status,badge,price,area,rooms,location,images,featured,published,sort_order,description,description_full,owner_id,review_status";
+      const cols = "id,code,title,type,status,badge,price,area,rooms,location,images,featured,published,sort_order,description,description_full,owner_id,review_status,published_at";
       const publicBase = supabase.from("properties").select(cols)
         .eq("review_status", "approved").eq("published", true);
       const { data, error } = isUuid
@@ -226,6 +227,7 @@ function PropertyDetailsPage() {
               <div className="grid grid-cols-2 gap-3">
                 <Spec icon={<Maximize2 size={16} />} label="المساحة" value={p.area ?? "—"} />
                 <Spec icon={<BedDouble size={16} />} label="الغرف" value={`${p.rooms} غرف`} />
+                <Spec icon={<CalendarDays size={16} />} label="تاريخ النشر" value={formatPublishDate(p) ?? "—"} />
               </div>
 
               <div className="grid grid-cols-2 gap-2">

@@ -1,6 +1,6 @@
 import type { Property } from "@/lib/properties";
-import { WHATSAPP, getPropertyImage, getPropertyCode } from "@/lib/properties";
-import { MapPin, Maximize2, BedDouble, Heart, GitCompare, CheckCircle2, Wallet, Info } from "lucide-react";
+import { WHATSAPP, getPropertyImage, getPropertyCode, formatPublishDate } from "@/lib/properties";
+import { MapPin, Maximize2, BedDouble, Heart, GitCompare, CheckCircle2, Wallet, Info, CalendarDays } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useFavorites, useCompare, COMPARE_LIMIT } from "@/lib/property-store";
 import { toast } from "sonner";
@@ -17,6 +17,7 @@ export function PropertyCard({ p }: { p: Property }) {
   const isFav = fav.has(p.id);
   const isCmp = cmp.has(p.id);
   const code = getPropertyCode(p);
+  const publishedOn = formatPublishDate(p);
 
   const onFav = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -119,6 +120,11 @@ export function PropertyCard({ p }: { p: Property }) {
         <div className="mt-2 flex items-center gap-3 text-xs text-foreground/85">
           <span className="inline-flex items-center gap-1"><Maximize2 size={12} className="text-gold" /> {p.area}</span>
           <span className="inline-flex items-center gap-1"><BedDouble size={12} className="text-gold" /> {p.rooms} غرف</span>
+          {publishedOn && (
+            <span className="mr-auto inline-flex items-center gap-1 text-[11px] text-muted-foreground whitespace-nowrap">
+              <CalendarDays size={12} className="text-gold" /> {publishedOn}
+            </span>
+          )}
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-2 border-t border-gold/15 pt-3">
