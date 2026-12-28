@@ -18,6 +18,10 @@ export function usePublicProperties() {
       if (error) throw error;
       return (data ?? []) as Property[];
     },
+    // The transport can retry transient HTTP failures itself. Avoid stacking another
+    // retry cycle here: the marketplace must show an actionable error promptly.
+    // Manual retry, reconnect and the existing polling interval still reconcile.
+    retry: false,
     staleTime: 0,
     refetchOnWindowFocus: true,
     // Reconcile even if a realtime connection silently disconnects.

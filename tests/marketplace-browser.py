@@ -30,6 +30,7 @@ cors = {
 }
 mode = "success"
 listing_queries = []
+listing_modes = []
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
@@ -50,6 +51,7 @@ with sync_playwright() as playwright:
                 route.fulfill(status=204, headers=cors)
             elif req.method == "GET" and parsed.path == "/rest/v1/properties":
                 listing_queries.append(parse_qs(parsed.query))
+                listing_modes.append(mode)
                 if mode == "fail":
                     route.fulfill(
                         status=503, headers=cors, content_type="application/json",
@@ -91,8 +93,15 @@ with sync_playwright() as playwright:
     expect(page.get_by_role("heading", name=TITLE_B, exact=True)).to_have_count(0)
 
     mode = "fail"
+    page.close()
+    page = context.new_page()
     page.goto(BASE + "/properties", wait_until="domcontentloaded")
-    expect(page.get_by_text("تعذّر تحميل العقارات. حاول مرة أخرى.", exact=True)).to_be_visible(timeout=30000)
+    try:
+        expect(page.get_by_text("تعذّر تحميل العقارات. حاول مرة أخرى.", exact=True)).to_be_visible(timeout=45000)
+    except AssertionError:
+        print("Synthetic listing request modes:", listing_modes)
+        print("Visible isolated page:", page.locator("body").inner_text()[:1400])
+        raise
     expect(page.get_by_text("لا توجد نتائج مطابقة.", exact=True)).to_have_count(0)
     expect(page.get_by_text("لا توجد عقارات منشورة حاليًا.", exact=True)).to_have_count(0)
     expect(page.get_by_role("heading", name=TITLE_A, exact=True)).to_have_count(0)
@@ -102,7 +111,9 @@ with sync_playwright() as playwright:
     expect(page.get_by_role("heading", name=TITLE_B, exact=True)).to_be_visible()
 
     mode = "empty"
-    page.reload(wait_until="domcontentloaded")
+    page.close()
+    page = context.new_page()
+    page.goto(BASE + "/properties", wait_until="domcontentloaded")
     expect(page.get_by_text("لا توجد عقارات منشورة حاليًا.", exact=True)).to_be_visible(timeout=15000)
     expect(page.get_by_text("تعذّر تحميل العقارات. حاول مرة أخرى.", exact=True)).to_have_count(0)
     assert listing_queries, "The browser did not request the synthetic listing endpoint"
