@@ -6,8 +6,14 @@ import { PropertyCard } from "@/components/site/PropertyCard";
 import { SectionHeading } from "./index";
 import { Search, Loader2 } from "lucide-react";
 import { usePublicProperties } from "@/hooks/use-public-properties";
+import { filterMarketplaceProperties } from "@/lib/marketplace-search";
+
+type PropertySearch = { q?: string };
 
 export const Route = createFileRoute("/properties/")({
+  validateSearch: (search: Record<string, unknown>): PropertySearch => ({
+    q: typeof search.q === "string" || typeof search.q === "number" ? String(search.q) : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "العقارات | مدني العقارية" },
@@ -31,20 +37,12 @@ const statuses = ["الكل", "للبيع", "للإيجار"];
 function PropertiesPage() {
   const [type, setType] = useState("الكل");
   const [status, setStatus] = useState("الكل");
-  const [q, setQ] = useState("");
-  const { data: all = [], isLoading } = usePublicProperties();
+  const { q = "" } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const { data: all, isPending, isError, isFetching, refetch } = usePublicProperties();
 
   const filtered = useMemo(
-    () =>
-      all.filter((p) => {
-        const okType = type === "الكل" || p.type === type;
-        const okStatus = status === "الكل" || p.status === status;
-        const okQ =
-          !q ||
-          p.title.includes(q) ||
-          (p.location ?? "").includes(q);
-        return okType && okStatus && okQ;
-      }),
+    () => filterMarketplaceProperties(all ?? [], { type, status, query: q }),
     [all, type, status, q],
   );
 
@@ -59,7 +57,10 @@ function PropertiesPage() {
             <Search size={18} className="text-gold" />
             <input
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => {
+                const query = e.target.value;
+                void navigate({ search: (previous) => ({ ...previous, q: query || undefined }), replace: true, resetScroll: false });
+              }}
               aria-label="البحث في العقارات بالمنطقة أو النوع"
               placeholder="ابحث بالمنطقة أو نوع العقار..."
               className="w-full bg-transparent outline-none text-foreground placeholder:text-muted-foreground"
@@ -73,10 +74,24 @@ function PropertiesPage() {
       </div>
 
       <div className="mx-auto max-w-7xl px-6 pb-20">
-        {isLoading && all.length === 0 ? (
-          <div className="flex items-center justify-center py-24 text-muted-foreground gap-2"><Loader2 className="animate-spin" size={18} /> جارٍ تحميل العقارات...</div>
+        {isError ? (
+          <div role="alert" className="text-center py-24 text-muted-foreground">
+            <p>تعذّر تحميل العقارات. حاول مرة أخرى.</p>
+            <button
+              type="button"
+              onClick={() => void refetch()}
+              disabled={isFetching}
+              className="mt-4 rounded-full px-5 py-2 glass-strong text-foreground disabled:opacity-60"
+            >
+              {isFetching ? "جارٍ إعادة المحاولة..." : "إعادة المحاولة"}
+            </button>
+          </div>
+        ) : isPending ? (
+          <div role="status" className="flex items-center justify-center py-24 text-muted-foreground gap-2"><Loader2 className="animate-spin" size={18} /> جارٍ تحميل العقارات...</div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-24 text-muted-foreground">لا توجد نتائج مطابقة.</div>
+          <div role="status" className="text-center py-24 text-muted-foreground">
+            {all?.length === 0 ? "لا توجد عقارات منشورة حاليًا." : "لا توجد نتائج مطابقة."}
+          </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((p) => <PropertyCard key={p.id} p={p} />)}
@@ -96,6 +111,8 @@ function Chips({ label, options, value, onChange }: { label: string; options: st
         {options.map((o) => (
           <button
             key={o}
+            type="button"
+            aria-pressed={value === o}
             onClick={() => onChange(o)}
             className={`px-4 py-1.5 rounded-full text-xs transition ${
               value === o
